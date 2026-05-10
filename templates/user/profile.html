@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 text-center p-4 mb-4">
+                <div class="bg-primary text-white rounded-circle d-inline-block mx-auto mb-3" style="width: 80px; height: 80px; line-height: 80px; font-size: 2rem;">
+                    {{ user.name[0] | upper }}
+                </div>
+                <h3 class="fw-bold">{{ user.name }}</h3>
+                <p class="text-muted">{{ user.email }}</p>
+                <span class="badge bg-light text-primary border border-primary px-3 py-2 rounded-pill">Member Since 2026</span>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                        <small class="text-uppercase fw-bold text-muted">Total Spent</small>
+                        <h2 class="fw-bold text-success">₹{{ "%.2f"|format(stats.total_spent or 0) }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                        <small class="text-uppercase fw-bold text-muted">Total Orders</small>
+                        <h2 class="fw-bold text-primary">{{ stats.total_orders or 0 }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                        <small class="text-uppercase fw-bold text-muted">Favorite Category</small>
+                        <h2 class="fw-bold text-warning">{{ fav_category.name if fav_category else 'N/A' }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-4">Recent Orders</h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="text-muted small">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td class="fw-bold">#{{ order.id }}</td>
+                                    <td>{{ order.order_date.strftime('%d %b %Y') }}</td>
+                                    <td>
+                                        {% if 'Quarantined' in order.status %}
+                                            <span class="badge bg-danger">In Review</span>
+                                        {% else %}
+                                            <span class="badge bg-info text-dark">{{ order.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="fw-bold">₹{{ "%.2f"|format(order.total_amount) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

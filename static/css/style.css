@@ -1,0 +1,114 @@
+/* =========================================
+   1. GLOBAL VARIABLES (The Color Palette)
+   ========================================= */
+:root {
+    --brand-primary: #1E293B;  /* Deep Slate / Midnight Blue */
+    --brand-secondary: #475569; /* Muted Blue-Gray */
+    --brand-accent: #9500ff;    /* Vibrant Coral / Orange-Red */
+    --brand-accent-hover: #E0484D; 
+    --bg-light: #F8FAFC;       /* Off-White Background */
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   2. GLOBAL SETTINGS
+   ========================================= */
+body {
+    background-color: var(--bg-light);
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+}
+
+/* =========================================
+   3. NAVBAR STYLING
+   ========================================= */
+.navbar {
+    background-color: var(--brand-primary) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #b6baff !important;
+}
+
+/* =========================================
+   4. BUTTON OVERRIDES (The Premium Look)
+   ========================================= */
+/* Turn the default Bootstrap 'btn-warning' into our custom Coral accent */
+.btn-warning {
+    background-color: var(--brand-accent) !important;
+    border-color: var(--brand-accent) !important;
+    color: white !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Smooth hover effect that lifts the button up slightly */
+.btn-warning:hover {
+    background-color: var(--brand-accent-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.3);
+}
+
+.btn-primary {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+/* =========================================
+   5. PRODUCT CARDS (Shop Page)
+   ========================================= */
+.product-card {
+    border: 1px solid rgba(0,0,0,0.05) !important;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: white;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.product-image {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.product-title h5 {
+    color: var(--brand-primary);
+    transition: color 0.2s ease;
+}
+
+.product-title:hover h5 {
+    color: var(--brand-accent);
+}
+
+.price {
+    color: var(--brand-secondary);
+    font-weight: 700;
+}
+
+/* =========================================
+   6. ADMIN DASHBOARD & TABLES
+   ========================================= */
+.card {
+    border-radius: 12px;
+}
+
+.table {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.table-dark {
+    background-color: var(--brand-primary) !important;
+}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 80px;">
+                <div class="card-header bg-dark text-white fw-bold">
+                    Filter by Category
+                </div>
+                <ul class="list-group list-group-flush">
+                    <a href="/" class="list-group-item list-group-item-action {% if not active_category %}fw-bold text-primary{% endif %}">
+                        All Products
+                    </a>
+                    
+                    {% for cat in categories %}
+                    <a href="/?category={{ cat.id }}" class="list-group-item list-group-item-action {% if active_category == cat.id|string %}fw-bold text-primary bg-light{% endif %}">
+                        {{ cat.name }}
+                    </a>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                {% if request.args.get('q') %}
+                    <h3 class="fw-bold">Search Results for "{{ request.args.get('q') }}"</h3>
+                {% else %}
+                    <h3 class="fw-bold">Shop Our Collection</h3>
+                {% endif %}
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                {% for product in products %}
+                <div class="col">
+                    <div class="card product-card h-100 border-0 shadow-sm position-relative">
+                        
+                        {% if product.stock < 1 %}
+                            <div class="position-absolute top-0 end-0 bg-danger text-white px-3 py-1 m-2 rounded fw-bold shadow-sm" style="z-index: 10;">
+                                Sold Out
+                            </div>
+                        {% endif %}
+
+                        <img src="/static/uploads/{{ product.image }}" class="card-img-top product-image p-3 object-fit-contain" alt="{{ product.name }}" style="height: 220px;">
+
+                        <div class="card-body d-flex flex-column text-center">
+                            <a href="/product/{{ product.id }}" class="product-title text-decoration-none text-dark mb-2">
+                                <h5 class="fw-bold mb-0 text-truncate" title="{{ product.name }}">{{ product.name }}</h5>
+                            </a>
+                            <p class="price fs-5 mb-2">₹{{ "%.2f"|format(product.price) }}</p>
+                            
+                            <div class="mt-auto">
+                                {% if product.stock > 0 %}
+                                    <a href="/add-to-cart/{{ product.id }}" class="btn btn-warning w-100 fw-bold shadow-sm rounded-pill py-2">Add to Cart</a>
+                                {% else %}
+                                    <button class="btn btn-secondary w-100 fw-bold rounded-pill py-2" disabled>Out of Stock</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <h4 class="text-muted fw-bold">No products found in this category.</h4>
+                    <a href="/" class="btn btn-outline-primary mt-2">View All Products</a>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% if recent_products %}
+<div class="container mt-5 mb-5 border-top pt-4">
+    <h4 class="mb-4"><i class="fas fa-history text-secondary"></i> Pick up where you left off</h4>
+    <div class="row">
+        {% for item in recent_products %}
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="card-title text-truncate">{{ item.name }}</h6>
+                    <p class="text-success fw-bold mb-2">₹{{ item.price }}</p>
+                    <a href="/product/{{ item.id }}" class="btn btn-sm btn-outline-primary">View Again</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

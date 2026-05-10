@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                <div class="bg-dark text-white p-4 text-center">
+                    <div class="display-4 mb-2">🤖</div>
+                    <h2 class="fw-bold mb-0">Smart Budget Auto-Cart</h2>
+                </div>
+                
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <p class="text-muted fs-5">
+                            Not sure what to buy? Let our algorithm do the heavy lifting. Enter your maximum budget, choose a category, and we will instantly build the ultimate cart for you without going over your limit.
+                        </p>
+                    </div>
+
+                    <form method="POST" action="/smart-budget">
+                        
+                        <div class="mb-4">
+                            <label for="budget" class="form-label fw-bold text-muted small text-uppercase">Maximum Budget</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-muted fw-bold">₹</span>
+                                <input type="number" class="form-control border-start-0 ps-0" id="budget" name="budget" placeholder="e.g., 15000" min="100" step="0.01" required autofocus>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="category_id" class="form-label fw-bold text-muted small text-uppercase">Target Category</label>
+                            <select class="form-select form-select-lg shadow-sm" id="category_id" name="category_id">
+                                <option value="">Mix it up! (Any Category)</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-grid mt-2">
+                            <button type="submit" class="btn btn-warning btn-lg py-3 fw-bold shadow-sm rounded-pill fs-5">
+                                Run Algorithm & Build Cart ✨
+                            </button>
+                        </div>
+                        
+                    </form>
+                    
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted small">
+                    <i class="fw-bold">Pro Tip:</i> Try entering a budget like ₹50,000 for Electronics to see the Knapsack algorithm optimize your cart!
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

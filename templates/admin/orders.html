@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Orders Management</h2>
+        <a href="/admin/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-hover mb-0 align-middle bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Email</th>
+                    <th>Total Amount</th>
+                    <th>Date</th>
+                    <th>Current Status</th>
+                    <th>Update Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td class="fw-bold">#{{ order.id }}</td>
+                    
+                    <td>{{ order.email }}</td>
+                    
+                    <td class="text-success fw-bold">₹{{ "%.2f"|format(order.total_amount) }}</td>
+                    
+                    <td class="text-muted small">
+                        {{ order.order_date.strftime('%Y-%m-%d %H:%M') if order.order_date else 'N/A' }}
+                    </td>
+
+                    <td>
+                        {% set badge_class = 'bg-secondary' %}
+                        {% if order.status == 'Pending' %}
+                            {% set badge_class = 'bg-warning text-dark' %}
+                        {% elif order.status == 'Shipped' %}
+                            {% set badge_class = 'bg-primary' %}
+                        {% elif order.status == 'Delivered' %}
+                            {% set badge_class = 'bg-success' %}
+                        {% elif order.status == 'Cancelled' %}
+                            {% set badge_class = 'bg-danger' %}
+                        {% endif %}
+                        
+                        <span class="badge {{ badge_class }} px-3 py-2">
+                            {{ order.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <form action="/admin/update-order/{{ order.id }}" method="POST" class="d-flex gap-2 mb-0">
+                            <select name="status" class="form-select form-select-sm" style="min-width: 120px;">
+                                <option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+                                <option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
+                                <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                                <option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            
+                            <button type="submit" class="btn btn-dark btn-sm px-3">
+                                Save
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">
+                        No orders have been placed yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
